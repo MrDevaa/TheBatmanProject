@@ -12,7 +12,7 @@ capitales fines très espacées, grain de film, défilement fluide et animations
 
 | Page | Contenu |
 |---|---|
-| Accueil | Bat-signal en 3D (WebGL) qui suit la souris, citation, citation, frise horizontale des films (défilement épinglé), index des sections |
+| Accueil | Bat-signal en 3D (WebGL) qui suit la souris, citation, frise horizontale des films (défilement épinglé), index des sections |
 | Films | Recherche, filtres (réalisateur, acteur, favoris) et fiche détaillée de chaque film |
 | Réseau | Graphe des relations entre Batman, ses alliés et ses ennemis (liens tracés au scroll) |
 | Personnages | Les alliés : Alfred, Gordon, Robin, Batgirl, Catwoman, Lucius Fox |
