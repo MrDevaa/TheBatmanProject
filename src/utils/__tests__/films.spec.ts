@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { films } from '@/data/films'
-import { filterFilms, type FilmFilters } from '../films'
+import { filterFilms, wrapIndex, type FilmFilters } from '../films'
 import { normalize, formatRuntime } from '../text'
 
 const base: FilmFilters = {
@@ -45,5 +45,13 @@ describe('text', () => {
   it('formate une durée', () => {
     expect(formatRuntime(176)).toBe('2 h 56')
     expect(formatRuntime(120)).toBe('2 h 00')
+  })
+})
+
+describe('wrapIndex', () => {
+  it('ramène un index négatif ou trop grand dans le tableau', () => {
+    expect(wrapIndex(-1, 11)).toBe(10)
+    expect(wrapIndex(11, 11)).toBe(0)
+    expect(wrapIndex(4, 11)).toBe(4)
   })
 })

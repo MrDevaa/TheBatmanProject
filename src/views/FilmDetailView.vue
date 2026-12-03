@@ -4,7 +4,7 @@ import { RouterLink } from 'vue-router'
 import { films } from '@/data/films'
 import { villains } from '@/data/characters'
 import { formatRuntime, normalize } from '@/utils/text'
-import { wrapIndex } from '@/utils/carousel'
+import { wrapIndex } from '@/utils/films'
 import FavoriteButton from '@/components/FavoriteButton.vue'
 import TrailerModal from '@/components/TrailerModal.vue'
 

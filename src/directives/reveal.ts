@@ -1,5 +1,5 @@
 import type { Directive } from 'vue'
-import { gsap, ScrollTrigger, SplitText, prefersReducedMotion } from '@/animations/gsap'
+import { gsap, SplitText, prefersReducedMotion } from '@/animations/gsap'
 
 /**
  * v-reveal            fondu + montée quand l'élément entre dans l'écran
@@ -57,8 +57,4 @@ export const vReveal: Directive<HTMLElement, number | undefined> = {
     cleanups.get(el)?.()
     cleanups.delete(el)
   },
-}
-
-export function refreshScrollTriggers() {
-  ScrollTrigger.refresh()
 }

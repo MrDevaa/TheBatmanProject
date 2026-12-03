@@ -23,3 +23,8 @@ export function filterFilms(films: readonly Film[], filters: FilmFilters): Film[
     return haystack.includes(q)
   })
 }
+
+/** Ramène un index négatif ou trop grand dans le tableau (fiche précédente / suivante). */
+export function wrapIndex(index: number, length: number): number {
+  return ((index % length) + length) % length
+}
