@@ -12,7 +12,7 @@ capitales fines très espacées, grain de film, défilement fluide et animations
 
 | Page | Contenu |
 |---|---|
-| Accueil | Ouverture animée, citation, frise horizontale des films (défilement épinglé), index des sections |
+| Accueil | Bat-signal en 3D (WebGL) qui suit la souris, citation, citation, frise horizontale des films (défilement épinglé), index des sections |
 | Films | Recherche, filtres (réalisateur, acteur, favoris) et fiche détaillée de chaque film |
 | Réseau | Graphe des relations entre Batman, ses alliés et ses ennemis (liens tracés au scroll) |
 | Personnages | Les alliés : Alfred, Gordon, Robin, Batgirl, Catwoman, Lucius Fox |
@@ -37,12 +37,14 @@ En haut à droite : **Son** (ambiance pluie de Gotham, générée par le navigat
 | Apparition au scroll | partout (`v-reveal`) | GSAP ScrollTrigger |
 | Frise horizontale épinglée | accueil | ScrollTrigger (pin + scrub) |
 | Parallaxe de l'ouverture | accueil | ScrollTrigger |
+| Bat-signal 3D : faisceau, nuages, pluie, ville | accueil (chargé à part) | three.js |
 | Rideau entre les pages | toutes les pages | GSAP |
 | Menu plein écran | header | GSAP |
 | Curseur point + anneau | souris uniquement | GSAP quickTo |
 | Défilement fluide | tout le site | Lenis |
 
-Toutes les animations sont désactivées si le système demande de réduire les mouvements.
+Toutes les animations sont désactivées si le système demande de réduire les mouvements. Sans WebGL
+ou dans ce cas, l'accueil garde un faisceau en CSS à la place de la 3D.
 
 ## Démarrer
 
@@ -84,6 +86,7 @@ src/
   data/                   films, personnages, acteurs, arsenal, univers, Gotham, quiz
   utils/                  logique testée (filtres, réseau, Batcomputer, quiz, sons)
   animations/             GSAP (plugins, courbes) et défilement fluide Lenis
+  three/                  scène WebGL du Bat-signal (three.js, chargée seulement sur l'accueil)
   directives/reveal.ts    v-reveal : apparitions au scroll (fondu, lignes, flou)
   assets/                 images WebP
   styles/main.css         variables, thèmes et styles globaux

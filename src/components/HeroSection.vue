@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { onMounted, onBeforeUnmount, useTemplateRef } from 'vue'
-import { gsap, prefersReducedMotion } from '@/animations/gsap'
+import { onMounted, onBeforeUnmount, ref, useTemplateRef } from 'vue'
+import { gsap, ScrollTrigger, prefersReducedMotion } from '@/animations/gsap'
+import type { BatSignalScene } from '@/three/batSignalScene'
 
 defineProps<{
   title: string
@@ -10,6 +11,60 @@ defineProps<{
 const emit = defineEmits<{ 'watch-trailer': [] }>()
 const root = useTemplateRef<HTMLElement>('root')
 let ctx: gsap.Context | undefined
+
+/*
+ * Bat-signal en 3D (WebGL). three.js est chargé à la demande, seulement ici.
+ * Tant qu'il n'est pas prêt, ou si WebGL manque, le faisceau en CSS reste affiché.
+ */
+const canvas = useTemplateRef<HTMLCanvasElement>('canvas')
+const webgl = ref(false)
+let scene: BatSignalScene | null = null
+let visibility: IntersectionObserver | undefined
+let disposed = false
+let scrollLink: ScrollTrigger | undefined
+
+function onPointerMove(event: PointerEvent) {
+  if (event.pointerType !== 'mouse') return
+  scene?.setPointer(
+    (event.clientX / window.innerWidth) * 2 - 1,
+    -((event.clientY / window.innerHeight) * 2 - 1),
+  )
+}
+
+function onVisibilityChange() {
+  scene?.setActive(!document.hidden)
+}
+
+async function startWebGL() {
+  if (!canvas.value || !root.value) return
+  const { createBatSignalScene } = await import('@/three/batSignalScene')
+  if (disposed || !canvas.value) return
+  scene = createBatSignalScene(canvas.value, {
+    lite: window.matchMedia('(max-width: 700px)').matches,
+    onReady: () => {
+      webgl.value = true
+      gsap.fromTo(
+        canvas.value,
+        { autoAlpha: 0 },
+        { autoAlpha: 1, duration: 2.5, ease: 'power2.out' },
+      )
+    },
+  })
+  if (!scene) return
+  // Pause quand l'ouverture n'est plus à l'écran
+  visibility = new IntersectionObserver(([entry]) =>
+    scene?.setActive(!!entry?.isIntersecting && !document.hidden),
+  )
+  visibility.observe(root.value)
+  window.addEventListener('pointermove', onPointerMove, { passive: true })
+  document.addEventListener('visibilitychange', onVisibilityChange)
+  scrollLink = ScrollTrigger.create({
+    trigger: root.value,
+    start: 'top top',
+    end: 'bottom top',
+    onUpdate: (self) => scene?.setProgress(self.progress),
+  })
+}
 
 onMounted(() => {
   if (prefersReducedMotion() || !root.value) return
@@ -30,18 +85,28 @@ onMounted(() => {
     })
     gsap.from('.hero-meta > *', { autoAlpha: 0, y: 20, stagger: 0.15, delay: 1.6, duration: 1.2 })
   }, root.value)
+  void startWebGL()
 })
 
-onBeforeUnmount(() => ctx?.revert())
+onBeforeUnmount(() => {
+  disposed = true
+  ctx?.revert()
+  visibility?.disconnect()
+  scrollLink?.kill()
+  window.removeEventListener('pointermove', onPointerMove)
+  document.removeEventListener('visibilitychange', onVisibilityChange)
+  scene?.dispose()
+})
 </script>
 
 <template>
-  <section ref="root" class="hero">
+  <section ref="root" class="hero" :class="{ 'has-webgl': webgl }">
     <div class="hero-bg-wrap" aria-hidden="true">
       <div class="hero-bg" />
     </div>
-    <div class="beam" aria-hidden="true"><div class="signal" /></div>
-    <div class="rain" aria-hidden="true" />
+    <canvas ref="canvas" class="webgl" aria-hidden="true" />
+    <div v-if="!webgl" class="beam" aria-hidden="true"><div class="signal" /></div>
+    <div v-if="!webgl" class="rain" aria-hidden="true" />
     <div class="lightning" aria-hidden="true" />
     <div class="vignette" aria-hidden="true" />
 
@@ -83,6 +148,20 @@ onBeforeUnmount(() => ctx?.revert())
   background: url('@/assets/background.webp') center bottom / cover no-repeat;
   filter: grayscale(0.6) brightness(0.55) contrast(1.1);
   transform: scale(1.05);
+}
+
+.webgl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden; /* révélé en fondu une fois la scène prête */
+}
+
+/* Avec la 3D, la photo de fond s'efface derrière la ville dessinée en WebGL. */
+.has-webgl .hero-bg {
+  opacity: 0.25;
+  transition: opacity 2.5s;
 }
 
 .vignette {
