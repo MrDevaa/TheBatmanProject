@@ -17,7 +17,6 @@
     "lint": "eslint . --fix",
     "format": "prettier --write src/",
     "images": "node scripts/optimize-images.mjs",
-    "og-image": "node scripts/og-image.mjs",
     "portraits": "node scripts/fetch-portraits.mjs"
   },
   "dependencies": {

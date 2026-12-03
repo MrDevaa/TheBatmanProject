@@ -63,15 +63,17 @@ npm run dev          # serveur de développement : http://localhost:5173
 | `npm run lint` | ESLint |
 | `npm run format` | Prettier |
 | `npm run images` | convertit les nouvelles images JPG/PNG de `src/assets` en WebP |
-| `npm run og-image` | régénère l'image de partage `public/og-image.png` |
+| `npm run portraits` | retélécharge les photos du tableau des ennemis |
 
-## Mise en ligne (GitHub Pages)
+## Mise en ligne
 
-L'adresse publique du site est définie dans `.env` (`VITE_SITE_URL`), pour l'image de partage.
+`npm run build` produit le site statique dans `dist/`, à déposer chez n'importe quel hébergeur
+(Netlify, Vercel, un serveur web…). Deux réglages :
 
-Le workflow `.github/workflows/deploy.yml` lance le lint, les tests et le build à chaque push, puis
-publie le site sur GitHub Pages depuis `main`. À activer une seule fois dans le dépôt :
-**Settings → Pages → Source : GitHub Actions**.
+- l'adresse publique du site, dans `.env` (`VITE_SITE_URL`), sert à l'image de partage ;
+- si le site est servi dans un sous-dossier (ex. `/TheBatmanProject/`), lancez le build avec
+  `BASE_PATH=/TheBatmanProject/ npm run build`, et copiez `dist/index.html` en `dist/404.html`
+  pour que les liens directs vers une page fonctionnent.
 
 ## Structure
 
