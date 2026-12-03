@@ -118,4 +118,34 @@ p {
   opacity: 0;
   transform: translateY(30px);
 }
+
+/* Sur téléphone : bandeau compact collé en bas, qui ne masque pas la page */
+@media (max-width: 600px) {
+  .cookie {
+    right: 0.75rem;
+    bottom: 0.75rem;
+    left: 0.75rem;
+    width: auto;
+    padding: 1.25rem 1.25rem 1rem;
+  }
+
+  .eyebrow {
+    display: none;
+  }
+
+  h2 {
+    padding-right: 1.5rem;
+    font-size: 12px;
+  }
+
+  p {
+    margin: 0.4rem 0 1rem;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .btn {
+    padding: 12px 18px;
+  }
+}
 </style>

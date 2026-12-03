@@ -26,7 +26,7 @@ capitales fines très espacées, grain de film, défilement fluide et animations
 
 En haut à droite : **Son** (ambiance pluie de Gotham, générée par le navigateur, coupée par défaut),
 **Réglages** (ambiance rouge « The Batman » ou jaune « classique », curseur personnalisé) et **Menu**
-(menu plein écran). Les réglages, favoris, score et vote sont enregistrés dans le navigateur.
+(menu plein écran, avec une **recherche** dans tout le site : films, personnages, lieux, gadgets…). Les réglages, favoris, score et vote sont enregistrés dans le navigateur.
 
 ## Animations
 
@@ -61,8 +61,11 @@ npm run dev          # serveur de développement : http://localhost:5173
 | `npm run lint` | ESLint |
 | `npm run format` | Prettier |
 | `npm run images` | convertit les nouvelles images JPG/PNG de `src/assets` en WebP |
+| `npm run og-image` | régénère l'image de partage `public/og-image.png` |
 
 ## Mise en ligne (GitHub Pages)
+
+L'adresse publique du site est définie dans `.env` (`VITE_SITE_URL`), pour l'image de partage.
 
 Le workflow `.github/workflows/deploy.yml` lance le lint, les tests et le build à chaque push, puis
 publie le site sur GitHub Pages depuis `main`. À activer une seule fois dans le dépôt :

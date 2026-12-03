@@ -121,13 +121,10 @@ function optionState(index: number) {
 </template>
 
 <style scoped>
+/* Le vert du Sphinx n'est utilisé que pour les détails (?, score, bonnes réponses). */
 .riddler {
   --riddle: #39d353;
-  background: radial-gradient(ellipse at top, #0c1f10, var(--color-black) 60%);
-}
-
-.riddler .page-title {
-  color: var(--riddle);
+  background: radial-gradient(ellipse at top, rgba(57, 211, 83, 0.06), transparent 55%);
 }
 
 .narrow {
@@ -135,14 +132,13 @@ function optionState(index: number) {
 }
 
 .card {
-  margin-top: 2rem;
-  padding: 2rem;
+  margin-top: 3rem;
+  padding: 3rem;
+  border: 1px solid var(--color-border);
 }
 
 .card:hover {
-  transform: none;
-  border-color: var(--riddle);
-  box-shadow: 0 10px 40px rgba(57, 211, 83, 0.15);
+  background: var(--color-black);
 }
 
 .intro,
@@ -167,9 +163,9 @@ function optionState(index: number) {
 }
 
 .progress {
-  height: 6px;
+  height: 2px;
   margin-bottom: 1rem;
-  border-radius: 999px;
+  border-radius: 0;
   background: var(--color-border);
   overflow: hidden;
 }
@@ -183,8 +179,10 @@ function optionState(index: number) {
 
 .question h2 {
   margin: 0.5rem 0 1.5rem;
-  font-size: 22px;
-  font-weight: 500;
+  font-size: 24px;
+  font-weight: 300;
+  text-transform: none;
+  letter-spacing: 0.02em;
 }
 
 .options {
@@ -196,7 +194,7 @@ function optionState(index: number) {
   width: 100%;
   padding: 0.9rem 1.25rem;
   border: 1px solid var(--color-border);
-  border-radius: 10px;
+  border-radius: 0;
   background: var(--color-black);
   color: var(--color-white);
   text-align: left;

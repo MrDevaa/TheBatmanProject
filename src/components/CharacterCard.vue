@@ -1,19 +1,28 @@
 <script setup lang="ts">
 import type { Character } from '@/types'
+import BatEmblem from './BatEmblem.vue'
 
 defineProps<{ character: Character }>()
 </script>
 
 <template>
-  <article :id="character.slug" class="card character" :style="{ '--char-color': character.color }">
-    <div class="emblem" aria-hidden="true">{{ character.symbol }}</div>
+  <article
+    :id="character.slug"
+    class="card character"
+    :class="{ villain: character.side === 'ennemi' }"
+  >
+    <div class="top">
+      <div class="emblem" aria-hidden="true">
+        <BatEmblem v-if="character.slug === 'batman'" class="bat" />
+        <span v-else>{{ character.symbol }}</span>
+      </div>
+      <p v-if="character.threat" class="threat" :data-level="character.threat">
+        <span class="visually-hidden">Menace :</span> {{ character.threat }}
+      </p>
+    </div>
+
     <h3>{{ character.name }}</h3>
     <p class="real-name">{{ character.realName }}</p>
-
-    <p v-if="character.threat" class="threat" :data-level="character.threat">
-      Menace : {{ character.threat }}
-    </p>
-
     <p class="description">{{ character.description }}</p>
 
     <dl>
@@ -29,86 +38,118 @@ defineProps<{ character: Character }>()
 
 <style scoped>
 .character {
-  overflow: hidden;
+  display: flex;
+  flex-direction: column;
   scroll-margin-top: 100px;
 }
 
+/* Fine ligne qui se dessine en haut de la carte au survol */
 .character::before {
   content: '';
   position: absolute;
   inset: 0 0 auto;
   height: 1px;
-  background: var(--char-color);
+  background: var(--color-white);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.8s cubic-bezier(0.7, 0, 0.2, 1);
 }
 
-.character:hover {
-  border-color: var(--char-color);
-  box-shadow: 0 10px 40px color-mix(in srgb, var(--char-color) 35%, transparent);
+.villain::before {
+  background: var(--accent);
+}
+
+.character:hover::before {
+  transform: scaleX(1);
+}
+
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 2rem;
 }
 
 .emblem {
   display: grid;
   place-items: center;
-  width: 64px;
-  height: 64px;
-  margin-bottom: 1rem;
-  border: 1px solid var(--char-color);
+  width: 56px;
+  height: 56px;
+  border: 1px solid var(--color-border-strong);
   border-radius: 50%;
-  color: var(--char-color);
+  color: var(--color-white);
   font-family: var(--font-display);
-  font-size: 32px;
-  transition: transform 0.5s;
+  font-size: 22px;
+  letter-spacing: 0.05em;
+  transition:
+    background-color 0.5s,
+    color 0.5s;
+}
+
+.villain .emblem {
+  border-color: color-mix(in srgb, var(--accent) 60%, transparent);
 }
 
 .character:hover .emblem {
-  transform: rotateY(360deg);
+  background: var(--color-white);
+  color: var(--color-black);
+}
+
+.villain:hover .emblem {
+  background: var(--accent);
+  color: var(--color-white);
+}
+
+.bat {
+  width: 30px;
+}
+
+.threat {
+  padding: 4px 10px;
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-light);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+}
+
+.threat[data-level='Extrême'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--color-white);
+}
+
+.threat[data-level='Modérée'] {
+  border-color: var(--color-border);
+  color: var(--color-muted);
 }
 
 .real-name {
   color: var(--color-muted);
-  font-size: 14px;
-}
-
-.threat {
-  display: inline-block;
-  margin-top: 0.5rem;
-  padding: 2px 10px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-.threat[data-level='Extrême'] {
-  background: #f11712;
-  color: #fff;
-}
-
-.threat[data-level='Élevée'] {
-  background: #ff9f1a;
-  color: #000;
-}
-
-.threat[data-level='Modérée'] {
-  background: #ffe066;
-  color: #000;
+  font-size: 13px;
 }
 
 .description {
-  margin: 0.75rem 0 1rem;
+  flex: 1;
+  margin: 1.25rem 0 1.5rem;
   font-size: 14px;
 }
 
 dl {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 0.25rem 0.75rem;
-  font-size: 13px;
+  gap: 0.35rem 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 12px;
 }
 
 dt {
-  color: var(--char-color);
+  color: var(--color-muted);
+  font-size: 10px;
   font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 </style>

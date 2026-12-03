@@ -23,8 +23,13 @@ for await (const file of walk(root)) {
   if (!['.jpg', '.jpeg', '.png'].includes(extname(file).toLowerCase())) continue
   const out = file.replace(/\.(jpe?g|png)$/i, '.webp')
   const width = file.includes('posters') ? MAX_WIDTH.posters : MAX_WIDTH.default
-  await sharp(await readFile(file)).resize({ width, withoutEnlargement: true }).webp({ quality: 80 }).toFile(out)
+  await sharp(await readFile(file))
+    .resize({ width, withoutEnlargement: true })
+    .webp({ quality: 80 })
+    .toFile(out)
   const [before, after] = [(await stat(file)).size, (await stat(out)).size]
-  console.log(`${file.slice(root.length)}  ${(before / 1024).toFixed(0)} Ko -> ${(after / 1024).toFixed(0)} Ko`)
+  console.log(
+    `${file.slice(root.length)}  ${(before / 1024).toFixed(0)} Ko -> ${(after / 1024).toFixed(0)} Ko`,
+  )
   await rm(file)
 }

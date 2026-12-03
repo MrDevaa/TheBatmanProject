@@ -47,7 +47,7 @@ function vote(slug: string) {
               :aria-pressed="voteStore.favoriteActor === actor.slug"
               @click="vote(actor.slug)"
             >
-              {{ voteStore.favoriteActor === actor.slug ? '★ Mon Batman préféré' : '☆ Voter' }}
+              {{ voteStore.favoriteActor === actor.slug ? 'Mon Batman préféré' : 'Voter' }}
             </button>
           </div>
         </li>

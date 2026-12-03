@@ -1,10 +1,21 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
 import { locations } from '@/data/gotham'
 import { usePreferencesStore } from '@/stores/preferences'
 
 const prefs = usePreferencesStore()
-const selectedSlug = ref(locations[0]!.slug)
+// Lieu ouvert d'emblée : celui du lien (?lieu=arkham, depuis la recherche) ou le premier.
+const route = useRoute()
+const fromQuery = () => locations.find((l) => l.slug === route.query.lieu)?.slug
+const selectedSlug = ref(fromQuery() ?? locations[0]!.slug)
+watch(
+  () => route.query.lieu,
+  () => {
+    const slug = fromQuery()
+    if (slug) selectedSlug.value = slug
+  },
+)
 const selected = computed(() => locations.find((l) => l.slug === selectedSlug.value)!)
 
 function select(slug: string) {

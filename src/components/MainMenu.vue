@@ -1,14 +1,18 @@
 <script setup lang="ts">
-import { nextTick, useTemplateRef, watch } from 'vue'
+import { computed, nextTick, ref, useTemplateRef, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 import { gsap, prefersReducedMotion } from '@/animations/gsap'
 import { lockScroll } from '@/animations/smoothScroll'
 import { usePreferencesStore } from '@/stores/preferences'
+import { useFocusTrap } from '@/composables/useFocusTrap'
+import { searchAll } from '@/utils/search'
 
 // Menu plein écran : le fond descend comme un rideau, puis les liens montent un par un.
 const open = defineModel<boolean>('open', { default: false })
 const root = useTemplateRef<HTMLElement>('root')
 const prefs = usePreferencesStore()
+// Au clavier, Tab reste dans le menu tant qu'il est ouvert (Échap ou « Fermer » pour sortir).
+useFocusTrap(root, open)
 
 const links = [
   { label: 'Accueil', to: '/', hint: 'Gotham City' },
@@ -24,12 +28,18 @@ const links = [
   { label: 'Quiz', to: '/quiz', hint: 'Les énigmes du Sphinx' },
 ]
 
+// Recherche dans tout le site : remplace la liste des pages dès qu'on tape.
+const query = ref('')
+const results = computed(() => searchAll(query.value))
+const searching = computed(() => query.value.trim().length >= 2)
+
 function onKeydown(e: KeyboardEvent) {
   if (e.key === 'Escape') open.value = false
 }
 
 watch(open, async (isOpen) => {
   lockScroll(isOpen)
+  if (!isOpen) query.value = ''
   prefs.play('whoosh')
   if (isOpen) window.addEventListener('keydown', onKeydown)
   else window.removeEventListener('keydown', onKeydown)
@@ -61,7 +71,7 @@ watch(open, async (isOpen) => {
         { autoAlpha: 1, duration: 0.6 },
         '-=0.6',
       )
-    el.querySelector<HTMLElement>('a')?.focus({ preventScroll: true })
+    el.querySelector<HTMLElement>('.search-input')?.focus({ preventScroll: true })
   } else {
     gsap
       .timeline({ onComplete: () => gsap.set(el, { visibility: 'hidden' }) })
@@ -89,7 +99,40 @@ watch(open, async (isOpen) => {
     :inert="!open"
     aria-label="Navigation principale"
   >
-    <ol class="list">
+    <button type="button" class="visually-hidden-focusable" @click="open = false">
+      Fermer le menu
+    </button>
+    <div class="search">
+      <label for="site-search" class="visually-hidden">Rechercher dans le site</label>
+      <input
+        id="site-search"
+        v-model="query"
+        type="search"
+        class="search-input"
+        placeholder="Rechercher un film, un ennemi, un lieu…"
+        autocomplete="off"
+      />
+    </div>
+
+    <div v-if="searching" class="results" aria-live="polite">
+      <p class="results-count">
+        <template v-if="results.length">
+          {{ results.length }} résultat{{ results.length > 1 ? 's' : '' }}
+        </template>
+        <template v-else>Aucun résultat : même le Batcomputer sèche.</template>
+      </p>
+      <ul>
+        <li v-for="r in results" :key="r.kind + r.title">
+          <RouterLink :to="r.to" class="result" @click="open = false">
+            <span class="result-kind">{{ r.kind }}</span>
+            <span class="result-title">{{ r.title }}</span>
+            <span class="result-sub">{{ r.subtitle }}</span>
+          </RouterLink>
+        </li>
+      </ul>
+    </div>
+
+    <ol v-show="!searching" class="list">
       <li v-for="(link, i) in links" :key="link.to" class="item">
         <RouterLink :to="link.to" class="link" @click="open = false">
           <span class="item-inner">
@@ -106,6 +149,107 @@ watch(open, async (isOpen) => {
 </template>
 
 <style scoped>
+.visually-hidden-focusable:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.visually-hidden-focusable:focus {
+  position: absolute;
+  top: calc(var(--header-height) + 0.5rem);
+  left: clamp(1.5rem, 8vw, 8rem);
+  padding: 8px 16px;
+  border: 1px solid var(--color-white);
+  background: transparent;
+  color: var(--color-white);
+  font-size: 10px;
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+}
+
+.search {
+  margin-bottom: 2.5rem;
+}
+
+.search-input {
+  width: 100%;
+  max-width: 640px;
+  padding: 0.75rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-border-strong);
+  background: transparent;
+  color: var(--color-white);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  transition: border-color 0.4s;
+}
+
+.search-input::placeholder {
+  color: var(--color-muted);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--color-white);
+}
+
+.results-count {
+  margin-bottom: 1rem;
+  color: var(--color-muted);
+  font-size: 10px;
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+}
+
+.result {
+  display: grid;
+  grid-template-columns: 90px 1fr auto;
+  gap: 1.5rem;
+  align-items: baseline;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-muted);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.result:hover,
+.result:focus-visible {
+  color: var(--color-white);
+}
+
+.result-kind {
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.result-title {
+  font-size: clamp(16px, 2vw, 22px);
+  font-weight: 200;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.result-sub {
+  font-size: 11px;
+}
+
+@media (max-width: 600px) {
+  .result {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+}
+
 .menu {
   position: fixed;
   inset: 0;

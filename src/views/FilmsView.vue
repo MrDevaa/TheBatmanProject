@@ -77,7 +77,7 @@ function reset() {
             :aria-pressed="favoritesOnly"
             @click="favoritesOnly = !favoritesOnly"
           >
-            🦇 Mes favoris ({{ favorites.count }})
+            Mes favoris ({{ favorites.count }})
           </button>
           <button type="button" class="chip" @click="reset">Réinitialiser</button>
         </div>

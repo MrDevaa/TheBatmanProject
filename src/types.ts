@@ -22,8 +22,7 @@ export interface Character {
   side: CharacterSide
   firstAppearance: string
   description: string
-  symbol: string // glyphe affiché sur la carte
-  color: string // couleur d'accent de la carte
+  symbol: string // monogramme affiché sur la carte et dans le réseau
   threat?: ThreatLevel // uniquement pour les ennemis
   status?: string
 }
@@ -46,7 +45,6 @@ export interface Batmobile {
 
 export interface Gadget {
   name: string
-  symbol: string
   description: string
 }
 

@@ -48,48 +48,40 @@ export const batmobiles: Batmobile[] = [
 export const gadgets: Gadget[] = [
   {
     name: 'Batarang',
-    symbol: '🦇',
     description:
       'Projectile en forme de chauve-souris, pour désarmer, couper une corde ou activer un mécanisme à distance.',
   },
   {
     name: 'Grappin',
-    symbol: '⚓',
     description:
       'Le pistolet-grappin permet à Batman de se hisser sur les toits de Gotham en quelques secondes.',
   },
   {
     name: 'Ceinture utilitaire',
-    symbol: '◫',
     description:
       'Ses compartiments contiennent tout le nécessaire : batarangs, fumigènes, crochets, antidotes, outils de détective.',
   },
   {
     name: 'Cape planeur',
-    symbol: '⌒',
     description:
       'Dans Batman Begins, un tissu à mémoire de forme se rigidifie au contact d’un courant électrique pour permettre le vol plané.',
   },
   {
     name: 'Bombes fumigènes',
-    symbol: '☁',
     description: 'Pour disparaître en un instant… et laisser Gordon parler dans le vide.',
   },
   {
     name: 'Batcomputer',
-    symbol: '⌨',
     description:
       'Le cerveau de la Batcave : bases de données criminelles, analyses scientifiques et surveillance de Gotham.',
   },
   {
     name: 'Bat-signal',
-    symbol: '☀',
     description:
       "Le projecteur installé sur le toit du GCPD pour appeler Batman. Un symbole d'espoir pour Gotham, et de peur pour ses criminels.",
   },
   {
     name: 'Lentilles-caméra',
-    symbol: '◉',
     description:
       'Dans The Batman, des lentilles de contact filment tout ce que voit Bruce, pour analyser chaque détail plus tard.',
   },

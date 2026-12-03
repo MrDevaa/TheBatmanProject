@@ -176,7 +176,14 @@ onBeforeUnmount(() => {
               :r="node.slug === 'batman' ? 46 : 30"
               class="node-circle"
             />
-            <text :x="node.x" :y="node.y + 1" class="node-symbol">
+            <!-- Batman : l'emblème (viewBox 64x40, centré et agrandi) ; les autres : un monogramme -->
+            <path
+              v-if="node.slug === 'batman'"
+              class="node-bat"
+              :transform="`translate(${node.x - 26} ${node.y - 17}) scale(0.82)`"
+              d="M32 8c-2 0-3 4-4 6-3-1-4-4-4-8-5 4-14 6-22 4 6 4 8 11 7 18 4-3 9-3 12 1 3-3 8-3 11 0l2 7 2-7c3-3 8-3 11 0 3-4 8-4 12-1-1-7 1-14 7-18-8 2-17 0-22-4 0 4-1 7-4 8-1-2-2-6-4-6z"
+            />
+            <text v-else :x="node.x" :y="node.y + 1" class="node-symbol">
               {{ bySlug.get(node.slug)?.symbol }}
             </text>
             <text :x="node.x" :y="node.y + (node.slug === 'batman' ? 72 : 54)" class="node-name">
@@ -365,12 +372,19 @@ onBeforeUnmount(() => {
 .node-symbol {
   fill: var(--color-white);
   font-family: var(--font-display);
-  font-size: 26px;
+  font-size: 22px;
+  letter-spacing: 0.05em;
   text-anchor: middle;
   dominant-baseline: central;
   pointer-events: none;
 }
 
+.node-bat {
+  fill: var(--color-white);
+  pointer-events: none;
+}
+
+.node[data-state='focus'] .node-bat,
 .node[data-state='focus'] .node-symbol {
   fill: var(--color-black);
 }

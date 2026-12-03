@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, watch, onBeforeUnmount } from 'vue'
+import { computed, nextTick, watch, onBeforeUnmount, ref } from 'vue'
+import { useFocusTrap } from '@/composables/useFocusTrap'
 import { lockScroll } from '@/animations/smoothScroll'
 import { setAmbient } from '@/utils/sound'
 import { usePreferencesStore } from '@/stores/preferences'
@@ -8,6 +9,8 @@ const prefs = usePreferencesStore()
 
 const props = defineProps<{ videoId: string; title: string }>()
 const open = defineModel<boolean>('open', { default: false })
+const dialog = ref<HTMLElement | null>(null)
+const { focusFirst } = useFocusTrap(dialog, open)
 
 const src = computed(() => `https://www.youtube-nocookie.com/embed/${props.videoId}?autoplay=1`)
 
@@ -23,8 +26,10 @@ watch(open, (isOpen) => {
   lockScroll(isOpen)
   // On coupe l'ambiance de Gotham pendant la bande-annonce.
   if (prefs.sound) setAmbient(!isOpen)
-  if (isOpen) window.addEventListener('keydown', onKeydown)
-  else window.removeEventListener('keydown', onKeydown)
+  if (isOpen) {
+    window.addEventListener('keydown', onKeydown)
+    void nextTick(focusFirst)
+  } else window.removeEventListener('keydown', onKeydown)
 })
 
 onBeforeUnmount(() => {
@@ -38,6 +43,7 @@ onBeforeUnmount(() => {
     <Transition name="fade">
       <div
         v-if="open"
+        ref="dialog"
         class="backdrop"
         role="dialog"
         aria-modal="true"

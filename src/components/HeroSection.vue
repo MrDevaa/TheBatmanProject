@@ -225,8 +225,13 @@ onBeforeUnmount(() => ctx?.revert())
 }
 
 @media (max-width: 700px) {
+  /* Sur téléphone : résumé limité à 4 lignes */
   .synopsis {
+    display: -webkit-box;
+    overflow: hidden;
     font-size: 14px;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
   }
 
   .beam {
