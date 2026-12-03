@@ -97,8 +97,16 @@ il suffit d'ajouter une entrée au tableau correspondant.
 
 ## Photos du tableau des ennemis
 
-Sans photo, chaque fiche affiche un portrait « dossier » dessiné. Pour ajouter les vraies photos,
-déposez-les dans `src/assets/ennemis/`, nommées d'après l'identifiant du personnage
-(`joker.jpg`, `harley-quinn.png`, `ras-al-ghul.webp`… voir `src/data/rogues.ts`), puis lancez
-`npm run images` pour les convertir en WebP. Elles apparaissent automatiquement, sur le tableau
-et en fond du dossier. Utilisez des images dont vous avez le droit de vous servir.
+Les portraits sont des photos des acteurs qui ont joué chaque personnage au cinéma, prises sur
+**Wikimedia Commons** sous licence libre (CC BY, CC BY-SA, CC0). Chaque dossier affiche l'acteur,
+le film et le crédit de la photo (auteur, licence, lien), comme l'exigent ces licences.
+
+```bash
+npm run portraits            # retélécharge toutes les photos dans src/assets/ennemis/
+npm run portraits joker bane # seulement certains personnages
+```
+
+Le choix des acteurs est dans `scripts/fetch-portraits.mjs`, les crédits dans
+`src/data/portraitCredits.json`. Sans photo libre disponible (Nora Fries, Silence), la fiche garde
+un portrait « dossier » dessiné. Pour ajouter une photo vous-même : déposez `<identifiant>.jpg`
+dans `src/assets/ennemis/`, lancez `npm run images`, et ajoutez son crédit au fichier JSON.

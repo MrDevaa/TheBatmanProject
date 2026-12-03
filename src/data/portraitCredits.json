@@ -1,0 +1,114 @@
+{
+  "batman": {
+    "actor": "Robert Pattinson",
+    "film": "The Batman (2022)",
+    "author": "Colleen Sturtevant",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Robert_Pattinson_Venice_Film_Festival_(3x4_cropped).jpg"
+  },
+  "joker": {
+    "actor": "Heath Ledger",
+    "film": "The Dark Knight (2008)",
+    "author": "Howie",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Heath_Ledger_(2).jpg"
+  },
+  "harley-quinn": {
+    "actor": "Margot Robbie",
+    "film": "Suicide Squad (2016)",
+    "author": "Ondine Goat",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Margot_Robbie_Wuthering_Heights_premiere_(cropped).jpg"
+  },
+  "poison-ivy": {
+    "actor": "Uma Thurman",
+    "film": "Batman & Robin (1997)",
+    "author": "PhilipRomanoPhoto",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:UmaThurman-byPhilipRomano.jpg"
+  },
+  "ras-al-ghul": {
+    "actor": "Liam Neeson",
+    "film": "Batman Begins (2005)",
+    "author": "Georges Biard",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Liam_Neeson_Deauville_2012_2.jpg"
+  },
+  "bane": {
+    "actor": "Tom Hardy",
+    "film": "The Dark Knight Rises (2012)",
+    "author": "Gage Skidmore",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tom_Hardy_by_Gage_Skidmore_in_2018.jpg"
+  },
+  "epouvantail": {
+    "actor": "Cillian Murphy",
+    "film": "Batman Begins (2005)",
+    "author": "Netflix",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cillian_Murphy_at_the_London_premier_of_Steve_in_September_2025_(cropped).jpg"
+  },
+  "pingouin": {
+    "actor": "Colin Farrell",
+    "film": "The Batman (2022)",
+    "author": "Quejaytee",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2025_Colin_Farrell_-_2_(cropped).jpg"
+  },
+  "double-face": {
+    "actor": "Aaron Eckhart",
+    "film": "The Dark Knight (2008)",
+    "author": "Dick Thomas Johnson from Tokyo, Japan",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Aaron_Eckhart_(29830286295)_(cropped).jpg"
+  },
+  "sphinx": {
+    "actor": "Paul Dano",
+    "film": "The Batman (2022)",
+    "author": "Harald Krichel",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Paul_Dano-8062_(cropped).jpg"
+  },
+  "mr-freeze": {
+    "actor": "Arnold Schwarzenegger",
+    "film": "Batman & Robin (1997)",
+    "author": "Bernhard Holub",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Arnold_Schwarzenegger_-_Austrian_World_Summit_2026_BHO-2906.jpg"
+  },
+  "killer-croc": {
+    "actor": "Adewale Akinnuoye-Agbaje",
+    "film": "Suicide Squad (2016)",
+    "author": "Benjamin Ellis",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Adewale_Akinnuoye-Agbaje_Thor_2_cropped.png"
+  },
+  "talia": {
+    "actor": "Marion Cotillard",
+    "film": "The Dark Knight Rises (2012)",
+    "author": "Harald Krichel",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Marion_Cotillard-1061.jpg"
+  },
+  "falcone": {
+    "actor": "John Turturro",
+    "film": "The Batman (2022)",
+    "author": "Bryan Berlin",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:John_Turturro_at_the_2026_New_York_Film_Festival-006.jpg"
+  },
+  "maroni": {
+    "actor": "Eric Roberts",
+    "film": "The Dark Knight (2008)",
+    "author": "Miguel Discart & Kiri Karma",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Eric_Roberts_(54884505846).jpg"
+  },
+  "zsasz": {
+    "actor": "Tim Booth",
+    "film": "Batman Begins (2005)",
+    "author": "Raph_PH",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tim_Booth_(52950415284)_(cropped).jpg"
+  }
+}

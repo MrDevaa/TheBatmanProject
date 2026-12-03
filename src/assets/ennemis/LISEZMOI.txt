@@ -1,3 +1,2 @@
-Déposez ici les photos des personnages du tableau des ennemis :
-joker.webp, harley-quinn.jpg, bane.png… (nom = identifiant du personnage, voir src/data/rogues.ts).
-Puis lancez « npm run images » pour les convertir en WebP.
+Photos des acteurs (Wikimedia Commons, licences libres).
+Pour les retelecharger : npm run portraits

@@ -5,6 +5,7 @@ import { lockScroll } from '@/animations/smoothScroll'
 import { useFocusTrap } from '@/composables/useFocusTrap'
 import { boardNodes, linksOf, nodeBySlug } from '@/data/rogues'
 import { parseBio, yearOf } from '@/utils/board'
+import { credits } from '@/data/portraits'
 import { usePreferencesStore } from '@/stores/preferences'
 import DossierPortrait from './DossierPortrait.vue'
 
@@ -20,6 +21,7 @@ const open = computed(() => slug.value !== null && nodeBySlug.has(slug.value))
 const node = computed(() => (slug.value ? nodeBySlug.get(slug.value) : undefined))
 const index = computed(() => boardNodes.findIndex((n) => n.slug === slug.value))
 const segments = computed(() => (node.value ? parseBio(node.value.bio) : []))
+const credit = computed(() => (node.value ? credits[node.value.slug] : undefined))
 const links = computed(() => (node.value ? linksOf(node.value.slug) : []))
 const firstName = computed(() => node.value?.name.replace(/^(Le |La |L'|Mr\. )/, '').split(' ')[0])
 
@@ -70,7 +72,7 @@ function playIntro() {
     )
     .from(split.chars, { yPercent: 110, duration: 1, stagger: 0.03 }, 0.25)
     .fromTo(
-      el.querySelectorAll('.real, .bio, .links'),
+      el.querySelectorAll('.real, .bio, .links, .credit'),
       { autoAlpha: 0, y: 20, filter: 'blur(6px)' },
       { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 1.1, stagger: 0.12 },
       0.5,
@@ -184,6 +186,15 @@ onBeforeUnmount(() => {
                 </button>
               </li>
             </ul>
+
+            <p v-if="credit" class="credit">
+              <span class="played">
+                Interprété par <strong>{{ credit.actor }}</strong> · {{ credit.film }}
+              </span>
+              <a :href="credit.source" target="_blank" rel="noopener">
+                Photo : {{ credit.author }} · {{ credit.license }} · Wikimedia Commons
+              </a>
+            </p>
           </div>
 
           <!-- Petite frise : le personnage et l'année de sa première apparition -->
@@ -394,6 +405,36 @@ onBeforeUnmount(() => {
 .link-label {
   font-size: 12px;
   text-align: right;
+}
+
+.credit {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 2rem;
+  color: var(--color-muted);
+  font-size: 11px;
+  text-align: left;
+}
+
+.played {
+  letter-spacing: 0.08em;
+}
+
+.played strong {
+  color: var(--color-light);
+  font-weight: 400;
+}
+
+.credit a {
+  color: inherit;
+  font-size: 10px;
+  text-decoration: underline;
+  text-decoration-color: var(--color-border-strong);
+  text-underline-offset: 3px;
+}
+
+.credit a:hover {
+  color: var(--color-white);
 }
 
 .timeline {

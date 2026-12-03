@@ -19,3 +19,18 @@ export const portraits: Record<string, string> = Object.fromEntries(
     url,
   ]),
 )
+
+export interface PortraitCredit {
+  actor: string
+  film: string
+  author: string
+  license: string
+  source: string
+}
+
+/**
+ * Acteur, film et crédit de chaque photo (écrit par scripts/fetch-portraits.mjs).
+ * Les licences Creative Commons imposent de citer l'auteur : il est affiché dans le dossier.
+ */
+import creditsJson from './portraitCredits.json'
+export const credits: Record<string, PortraitCredit> = creditsJson
