@@ -15,3 +15,12 @@ window.matchMedia ??= ((query: string) => ({
 })) as unknown as typeof window.matchMedia
 
 window.scrollTo = vi.fn() as unknown as typeof window.scrollTo
+
+// jsdom ne calcule pas la mise en page : ResizeObserver n'existe pas.
+if (!globalThis.ResizeObserver) {
+  globalThis.ResizeObserver = class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  } as unknown as typeof ResizeObserver
+}

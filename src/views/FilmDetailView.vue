@@ -55,7 +55,7 @@ function villainSlug(name: string): string | undefined {
             <dt>Ennemis</dt>
             <dd>
               <template v-for="(v, i) in film.villains" :key="v">
-                <RouterLink v-if="villainSlug(v)" :to="`/ennemis#${villainSlug(v)}`">{{
+                <RouterLink v-if="villainSlug(v)" :to="`/ennemis?dossier=${villainSlug(v)}`">{{
                   v
                 }}</RouterLink>
                 <span v-else>{{ v }}</span>

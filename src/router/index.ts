@@ -6,6 +6,7 @@ declare module 'vue-router' {
   interface RouteMeta {
     title?: string
     description?: string
+    fullscreen?: boolean
   }
 }
 
@@ -58,7 +59,8 @@ const routes: RouteRecordRaw[] = [
     component: () => import('@/views/VillainsView.vue'),
     meta: {
       title: 'La galerie des ennemis',
-      description: 'Joker, Sphinx, Pingouin, Bane… les ennemis de Batman.',
+      description: 'Joker, Sphinx, Pingouin, Bane… le tableau d’enquête des ennemis de Batman.',
+      fullscreen: true, // tableau plein écran : pas de pied de page
     },
   },
   {

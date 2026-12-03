@@ -16,7 +16,7 @@ capitales fines très espacées, grain de film, défilement fluide et animations
 | Films | Recherche, filtres (réalisateur, acteur, favoris) et fiche détaillée de chaque film |
 | Réseau | Graphe des relations entre Batman, ses alliés et ses ennemis (liens tracés au scroll) |
 | Personnages | Les alliés : Alfred, Gordon, Robin, Batgirl, Catwoman, Lucius Fox |
-| Ennemis | La galerie des ennemis, filtrable par niveau de menace |
+| Ennemis | Tableau d'enquête plein écran (glisser, zoomer) : 18 portraits reliés par leurs liens, et un dossier détaillé pour chacun |
 | Acteurs | Frise des acteurs de Batman depuis 1943 + vote « Mon Batman préféré » |
 | Arsenal | Les Batmobiles et les gadgets |
 | Univers | Séries, animation, films dérivés et jeux vidéo |
@@ -94,3 +94,11 @@ src/
 
 Les données se modifient dans `src/data/` : pour ajouter un film, un ennemi ou une question au quiz,
 il suffit d'ajouter une entrée au tableau correspondant.
+
+## Photos du tableau des ennemis
+
+Sans photo, chaque fiche affiche un portrait « dossier » dessiné. Pour ajouter les vraies photos,
+déposez-les dans `src/assets/ennemis/`, nommées d'après l'identifiant du personnage
+(`joker.jpg`, `harley-quinn.png`, `ras-al-ghul.webp`… voir `src/data/rogues.ts`), puis lancez
+`npm run images` pour les convertir en WebP. Elles apparaissent automatiquement, sur le tableau
+et en fond du dossier. Utilisez des images dont vous avez le droit de vous servir.

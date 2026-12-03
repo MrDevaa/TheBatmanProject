@@ -36,7 +36,7 @@ export const searchIndex: SearchEntry[] = [
     kind: 'Ennemi' as const,
     title: c.name,
     subtitle: c.realName,
-    to: `/ennemis#${c.slug}`,
+    to: `/ennemis?dossier=${c.slug}`,
     keywords: c.realName,
   })),
   ...actors.map((a) => ({

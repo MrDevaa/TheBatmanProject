@@ -214,7 +214,7 @@ onBeforeUnmount(() => {
           <RouterLink
             :to="
               selectedCharacter.side === 'ennemi'
-                ? `/ennemis#${selected}`
+                ? `/ennemis?dossier=${selected}`
                 : `/personnages#${selected}`
             "
             class="btn"

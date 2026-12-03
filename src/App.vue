@@ -74,7 +74,7 @@ async function onEnter(_el: Element, done: () => void) {
     </RouterView>
   </main>
 
-  <AppFooter />
+  <AppFooter v-if="!route.meta.fullscreen" />
   <CookieConsent />
   <BatSignal />
   <CustomCursor />
